@@ -1,0 +1,100 @@
+════════════════════════════════════════════════════════════════════
+ MAISON ONE v6.4.0 + MAISON SETTER v7.3.0 — HOW TO UPDATE
+ (plain steps, no coding needed)
+════════════════════════════════════════════════════════════════════
+
+WHAT'S IN THIS UPDATE
+  1. The extension's inbound tab (?job=inbound) is completely gone.
+     The extension no longer reads replies or sends follow-ups.
+     SENDING YOUR FIRST MESSAGES IS UNCHANGED — same scripts, campaigns,
+     schedule and limits.
+  2. Warm-up is smarter: reels + stories with varied watch times, an
+     occasional story like, and comments that are only written AFTER
+     reading the post. Sad/sensitive posts get nothing. Comments never
+     repeat, at most 2 per day, and many sessions leave none.
+  3. Pop-ups: known ones ("Turn on notifications", "Save login info",
+     app prompts) are closed automatically. Unknown ones are escaped;
+     if one won't move, the step is skipped and the dashboard says so.
+     Instagram warnings still stop everything and alert you.
+  4. InstantDM: same engine (untouched, verified byte-for-byte), now
+     skinned in Maison One colours and font, with ONE tab strip across
+     the top — no "DM Setter" logo, no second side menu, no box-in-box.
+  5. New "Follow-ups" tab (first tab inside InstantDM): everyone due
+     for a follow-up, including people who never replied, with whether
+     InstantDM can still message them (replied in the last 24 hours)
+     or you send it yourself.
+
+────────────────────────────────────────────────────────────────────
+STEP 1 — THE SERVER (Railway)
+────────────────────────────────────────────────────────────────────
+Use the file: maison-one-server-v6.4.0.zip
+
+  1. Unzip it on your computer. Inside you'll see the server folders
+     directly (src, public, inbound, scripts, data, package.json …).
+  2. In Railway, open your Maison One project → your server service.
+     If you deploy from GitHub: replace the contents of your repo's
+     server folder (or repo root, if the server is the whole repo)
+     with the contents of this unzipped folder, commit + push.
+     If you deploy by upload: use Railway's deploy/overwrite option
+     with this folder.
+     → Simplest rule: EVERY old server file is replaced by the new
+       folder. This is on purpose — partial copying can leave an old
+       file behind and cause odd behaviour.
+  3. Do NOT touch any environment variables. Nothing new is needed
+     and nothing was renamed. DATABASE_URL, ADMIN_PASSWORD and your
+     InstantDM settings stay exactly as they are.
+  4. Deploy / restart. After boot, the dashboard footer shows v6.4.0.
+  5. Your leads, campaigns, settings and connections are kept: the
+     update only changes code files, not your database. A leftover
+     queued follow-up task (from the old version) is retired
+     automatically; every lead keeps its follow-up date and now shows
+     on the Follow-ups page instead.
+
+────────────────────────────────────────────────────────────────────
+STEP 2 — THE EXTENSION (Chrome)
+────────────────────────────────────────────────────────────────────
+Use the file: maison-setter-extension-v7.3.0.zip
+
+  1. Unzip it. IMPORTANT: the unzipped folder must contain
+     manifest.json DIRECTLY inside it (it does — check before loading).
+  2. Open chrome://extensions in the browser that runs the sender.
+  3. Find "Maison Setter" and click Remove (this clears the old code
+     cleanly; your pairing is re-added in step 4).
+  4. Click "Load unpacked", pick the new unzipped folder (the one
+     holding manifest.json — not its parent).
+  5. Open the extension popup → Settings → paste the same pairing
+     code from the dashboard (Senders → your account) → Connect.
+     (Codes start ms1. — old me1. codes still work.)
+  6. Press Launch. The pinned tabs now are TWO (warm-up + camp); the
+     old third "inbox duty" tab disappears the next time Chrome
+     restarts, or you can close it by hand.
+  7. Do this in EVERY Chrome profile that runs a sender.
+
+────────────────────────────────────────────────────────────────────
+STEP 3 — CHECK IT'S ALIVE (2 minutes)
+────────────────────────────────────────────────────────────────────
+  • Dashboard → Senders: your browser shows Connected and v7.3.0.
+  • Dashboard → InstantDM: the tab strip is at the top (Follow-ups,
+    Home, Inbox, …). Your existing conversations/campaigns are there.
+  • InstantDM → Follow-ups tab: you should see who's due and the
+    green/amber badge for each person.
+  • Test a first message: Senders → test bench → send a real test DM
+    to a username you choose. It should send exactly as before.
+
+────────────────────────────────────────────────────────────────────
+WHAT TO EXPECT (honest notes)
+────────────────────────────────────────────────────────────────────
+  • Follow-ups: from now on they are NOT auto-sent. InstantDM keeps
+    answering anyone who replies. Everyone else sits on the Follow-ups
+    page until you message them (Instagram only allows automated
+    messages to people who replied within the last 24 hours — after
+    that a person has to press send).
+  • The live chat test page: sending the first test DM still works,
+    but the old "AI answers through the extension" leg of that test is
+    retired with the inbound removal (InstantDM answers real leads).
+  • Warm-up comments happen on public feed/explore posts, at most 2 a
+    day per sender, never on sad/sensitive posts, never repeating.
+  • Nothing that needed your real Instagram login could be tested in
+    the workshop (no real account is used here). Everything else was
+    tested for real — see the message that came with this package.
+════════════════════════════════════════════════════════════════════
